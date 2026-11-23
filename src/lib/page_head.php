@@ -1465,13 +1465,13 @@
             box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
         }
 
-        .li-amount::-webkit-outer-spin-button,
-        .li-amount::-webkit-inner-spin-button {
+        input[type=number]::-webkit-outer-spin-button,
+        input[type=number]::-webkit-inner-spin-button {
             -webkit-appearance: none;
             margin: 0;
         }
 
-        .li-amount {
+        input[type=number] {
             -moz-appearance: textfield;
             appearance: textfield;
         }

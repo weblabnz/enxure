@@ -56,10 +56,11 @@
                                 <tbody id="clientRecurItemsBody"></tbody>
                             </table>
                             <button type="button" class="btn small" onclick="addClientRecurItem()"><i class="fa-solid fa-plus"></i> Add Item</button>
-                            <p style="color:var(--text-secondary); font-size:0.8rem; margin-top:0.35rem;">Lines on each Recurring Billing invoice. Rate is their total. Items with no amount are skipped.</p>
+                            <p style="color:var(--text-secondary); font-size:0.8rem; margin-top:0.35rem;">Lines on each Recurring Billing invoice. Rate is their total. Items with no amount are skipped. Use a negative amount (e.g. -100) for a dollar discount, or the Discount (%) field below.</p>
                         </div>
-                        <div class="form-group"><label class="form-label">Rate (per billing period)</label><input type="number"
-                                id="clientRate" class="form-control" step="0.01"></div>
+                        <div class="form-group"><label class="form-label">Rate (per billing period, after discount)</label><input type="number"
+                                id="clientRate" class="form-control" step="0.01">
+                            <p id="clientRecurTotalNote" style="color:var(--text-secondary); font-size:0.8rem; margin-top:0.35rem;"></p></div>
                         <div class="form-group"><label class="form-label">Currency</label><input type="text"
                                 id="clientCurrency" class="form-control" maxlength="3" list="commonCurrencyCodes" autocomplete="off"
                                 style="text-transform:uppercase; max-width:100px;"
@@ -84,7 +85,7 @@
                         </div>
                         <div class="form-group"><label class="form-label">Discount (%)</label><input type="number"
                                 id="clientDiscountPct" class="form-control" step="0.01" min="0" max="100"
-                                placeholder="0"></div>
+                                placeholder="0" oninput="updateClientRecurTotal()"></div>
                         <div class="form-group"><label class="form-label">Tax Rate (%)</label><input type="number"
                                 id="clientTaxRate" class="form-control" step="0.01" min="0" max="100"
                                 placeholder="0"></div>

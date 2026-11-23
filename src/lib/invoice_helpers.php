@@ -231,7 +231,7 @@ function enxureNormalizeRecurringItems($raw): array
         }
         $desc = trim((string) ($li['desc'] ?? ''));
         $amount = round((float) ($li['amount'] ?? 0), 2);
-        if ($desc === '' || $amount <= 0) {
+        if ($desc === '' || $amount == 0.0) {
             continue;
         }
         $code = trim((string) ($li['code'] ?? ''));

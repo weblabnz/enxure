@@ -161,18 +161,17 @@ $aname = $_POST['account_name'];
 $anum = $_POST['account_number'];
 $rate = (float) $_POST['monthly_rate'];
 $recurItems = enxureNormalizeRecurringItems($_POST['recurring_items'] ?? '');
+$discountPct = max(0, min(100, (float) ($_POST['discount_pct'] ?? 0)));
 $recurItemsJson = null;
 if ($recurItems) {
     $recurItemsJson = json_encode($recurItems);
-    $rate = round(array_sum(array_column($recurItems, 'amount')), 2);
+    $rate = round(array_sum(array_column($recurItems, 'amount')) * (1 - $discountPct / 100), 2);
 }
 $terms = (int) ($_POST['payment_terms_days'] ?? 21);
 if ($terms < 1)
     $terms = 21;
 $freq = in_array($_POST['billing_frequency'] ?? '', ['weekly', 'monthly', 'quarterly', 'annually'], true)
     ? $_POST['billing_frequency'] : 'monthly';
-// Clamped 0-100, same as the adhoc invoice discount/tax inputs.
-$discountPct = max(0, min(100, (float) ($_POST['discount_pct'] ?? 0)));
 $taxRate = max(0, min(100, (float) ($_POST['tax_rate'] ?? 0)));
 $currency = enxureNormalizeCurrencyCode($_POST['currency'] ?? '');
 $act = (int) ($_POST['is_active'] ?? 0);

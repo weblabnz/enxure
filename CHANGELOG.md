@@ -2,6 +2,14 @@
 
 All notable changes to enXure are documented here. Dates are when a release was cut, not individual commit dates.
 
+## [3.1.4] - 2026-11-24
+
+### Added
+- Client Recurring Items accept negative amounts, so a dollar discount can be entered as a line (e.g. -100) and prints as its own line on the Recurring Billing invoice. The client's Rate field and a note beneath it now show the total after the Discount (%) as well, and the saved monthly rate (used for MRR) is that net figure. Example: items totalling 2500 with a 4% discount, or with a -100 line, both show 2400.
+
+### Changed
+- Number inputs no longer show the browser up/down spinner arrows (previously only invoice line amounts hid them).
+
 ## [3.1.3] - 2026-11-07
 
 ### Fixed

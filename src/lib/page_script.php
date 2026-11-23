@@ -1263,6 +1263,7 @@
                 document.getElementById('clientBillingFrequency').value = c ? c.billing_frequency : 'monthly';
                 document.getElementById('clientPaymentTerms').value = c ? c.payment_terms_days : '21';
                 document.getElementById('clientDiscountPct').value = c ? c.discount_pct : '0';
+                updateClientRecurTotal();
                 document.getElementById('clientTaxRate').value = c ? c.tax_rate : '0';
                 document.getElementById('clientAccName').value = c ? c.account_name : '';
                 document.getElementById('clientAccNum').value = c ? c.account_number : '';
@@ -1322,7 +1323,7 @@
                 for (const row of document.querySelectorAll('#clientRecurItemsBody .client-recur-row')) {
                     const desc = row.querySelector('.cri-desc').value.trim();
                     const amount = parseFloat(row.querySelector('.cri-amount').value);
-                    if (!desc || isNaN(amount) || amount <= 0) continue;
+                    if (!desc || isNaN(amount) || amount === 0) continue;
                     items.push({ code: row.querySelector('.cri-code').value.trim() || 'WEB01', desc, amount: Math.round(amount * 100) / 100 });
                 }
                 return items;
@@ -1331,7 +1332,12 @@
                 const rate = document.getElementById('clientRate');
                 const hasRows = document.querySelectorAll('#clientRecurItemsBody .client-recur-row').length > 0;
                 rate.readOnly = hasRows;
-                if (hasRows) rate.value = getClientRecurItems().reduce((s, i) => s + i.amount, 0).toFixed(2);
+                const pct = Math.min(100, Math.max(0, parseFloat(document.getElementById('clientDiscountPct').value) || 0));
+                const subtotal = getClientRecurItems().reduce((s, i) => s + i.amount, 0);
+                const net = subtotal * (1 - pct / 100);
+                if (hasRows) rate.value = net.toFixed(2);
+                const note = document.getElementById('clientRecurTotalNote');
+                if (note) note.textContent = hasRows ? 'Items ' + subtotal.toFixed(2) + (pct ? ' less ' + pct + '% discount (' + (subtotal * pct / 100).toFixed(2) + ')' : '') + ' = ' + net.toFixed(2) + ' before tax.' : '';
             }
             async function generatePortalLink() {
                 const id = document.getElementById('clientId').value;
@@ -1366,7 +1372,7 @@
             }
             async function saveClient() {
                 if (!document.getElementById('clientName').value.trim()) return showToast('Client name is required', true);
-                const recurMissingDesc = [...document.querySelectorAll('#clientRecurItemsBody .client-recur-row')].some(row => !row.querySelector('.cri-desc').value.trim() && parseFloat(row.querySelector('.cri-amount').value) > 0);
+                const recurMissingDesc = [...document.querySelectorAll('#clientRecurItemsBody .client-recur-row')].some(row => !row.querySelector('.cri-desc').value.trim() && parseFloat(row.querySelector('.cri-amount').value) !== 0 && row.querySelector('.cri-amount').value !== '');
                 if (recurMissingDesc) return showToast('Each recurring item with an amount needs a description', true);
                 const recurItems = getClientRecurItems();
                 const btn = document.getElementById('saveClientBtn'); btn.disabled = true;
