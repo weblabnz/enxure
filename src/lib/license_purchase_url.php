@@ -1,2 +1,2 @@
 <?php
-return 'https://polar.sh/checkout/polar_c_9NP0xraIuDX2CVOhpCMXiO0YA4oXQZq3olpjr2xWyZU';
+return 'https://buy.polar.sh/polar_cl_UXdnBU8Axt2wy5LDLh7lmTghzIrREeUJM0Upj4ECAXM';

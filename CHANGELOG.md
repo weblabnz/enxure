@@ -2,6 +2,11 @@
 
 All notable changes to enXure are documented here. Dates are when a release was cut, not individual commit dates.
 
+## [3.1.5] - 2026-12-13
+
+### Fixed
+- The "Buy a license" links (app, public page, README) pointed at a single Polar checkout session, which expires after about a day. They now use the permanent checkout link.
+
 ## [3.1.4] - 2026-11-24
 
 ### Added
