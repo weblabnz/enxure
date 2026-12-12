@@ -1,6 +1,6 @@
 # enXure — Paid License Terms
 
-**Licensor:** The Web Lab (gitlab.com/weblabnz), New Zealand ("we", "us")
+**Licensor:** HoneyBot Labs (gitlab.com/weblabnz), New Zealand ("we", "us")
 **Contact:** contact-project+weblabnz-enxure-inv@incoming.gitlab.com
 
 enXure's core software is free and open source, licensed to everyone under the GNU
